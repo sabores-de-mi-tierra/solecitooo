@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#641f32">
+<title>Para mi solecitoooo ❤️</title>
+
+<style>
+:root {
+  --wine: #641f32;
+  --wine-light: #842b43;
+  --cream: #fff8ef;
+  --gold: #d9b875;
+  --pink: #f2c9d0;
+  --muted: #936071;
+  --ink: #3f2630;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 12% 15%, #ffffffa8 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 22%, #ffffff90 0 2px, transparent 3px),
+    linear-gradient(145deg, #401421, #76253b 48%, #30101d);
+  background-size: 120px 120px, 170px 170px, auto;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1.5px),
+    radial-gradient(#fff 1px, transparent 1.5px);
+  background-size: 70px 70px, 110px 110px;
+  background-position: 0 0, 35px 40px;
+  animation: snow 18s linear infinite;
+}
+
+@keyframes snow {
+  to { background-position: 0 420px, 35px 460px; }
+}
+
+.card {
+  position: relative;
+  width: min(680px, 100%);
+  padding: clamp(22px, 6vw, 48px);
+  text-align: center;
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 24px;
+  box-shadow: 0 25px 80px #16060c80;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.topline {
+  color: #9b6a52;
+  font: 11px Arial, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.decor {
+  margin: 14px 0;
+  font-size: 28px;
+}
+
+h1 {
+  margin: 12px 0;
+  color: var(--wine);
+  font-size: clamp(34px, 7vw, 55px);
+  font-weight: normal;
+  line-height: 1.08;
+}
+
+h2 { font-weight: normal; }
+
+.subtitle {
+  color: var(--muted);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.note {
+  color: #76515c;
+  font: 13px/1.7 Arial, sans-serif;
+}
+
+.rule {
+  height: 1px;
+  margin: 24px 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.count-label {
+  color: var(--muted);
+  font: 11px Arial, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 16px 0 22px;
+}
+
+.unit {
+  min-width: 62px;
+  padding: 12px 7px;
+  background: #fffdf8;
+  border: 1px solid #e7d6c2;
+  border-radius: 12px;
+}
+
+.num {
+  display: block;
+  color: var(--wine);
+  font: 27px Arial, sans-serif;
+}
+
+.unit small {
+  color: var(--muted);
+  font: 10px Arial, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 22px;
+  color: #fff;
+  background: var(--wine);
+  border: 0;
+  border-radius: 999px;
+  font: 14px Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  background: var(--wine-light);
+}
+
+.button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.locked {
+  padding: 22px 16px;
+  background: #fffaf3;
+  border: 1px dashed #d5b58c;
+  border-radius: 18px;
+}
+
+.lockicon { font-size: 36px; }
+
+.letter {
+  display: none;
+  padding: 22px 8px 4px;
+  text-align: left;
+  white-space: pre-line;
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+.letter.open { display: block; }
+
+.footer {
+  margin-top: 24px;
+  color: #a07779;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.heart { color: #a5354d; }
+
+/* PRIMERA FOTOGRAFÍA */
+.photo-section {
+  display: none;
+  margin-top: 28px;
+  animation: fadeIn 1.2s ease;
+}
+
+.photo-section.show { display: block; }
+
+.photo-button {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #641f32, #a0445c);
+  box-shadow: 0 5px 18px #641f3240;
+}
+
+.photo-frame {
+  display: none;
+  margin: 25px auto;
+  max-width: 390px;
+  padding: 12px 12px 25px;
+  background: white;
+  border: 1px solid #e8d7c5;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #0002;
+  transform: scale(.7) rotate(-5deg);
+  opacity: 0;
+}
+
+.photo-frame.reveal {
+  display: block;
+  animation: photoReveal 1.3s ease forwards;
+}
+
+.photo-frame img {
+  width: 100%;
+  display: block;
+  border-radius: 3px;
+}
+
+.photo-caption {
+  margin-top: 18px;
+  color: #641f32;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+@keyframes photoReveal {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* REGALO DE FLORES */
+.flower-section {
+  display: none;
+  margin-top: 28px;
+  animation: fadeIn 1s ease;
+}
+
+.flower-section.show { display: block; }
+
+.flower-window {
+  display: none;
+  position: relative;
+  margin: 25px auto;
+  padding: 30px 18px;
+  background: linear-gradient(145deg, #fff4f1, #fffaf3);
+  border: 2px solid #e5c3bd;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px #641f3220;
+  overflow: hidden;
+}
+
+.flower-window.open {
+  display: block;
+  animation: flowerOpen 1.2s ease;
+}
+
+@keyframes flowerOpen {
+  from {
+    opacity: 0;
+    transform: scale(.6) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.flower-bouquet {
+  font-size: 42px;
+  line-height: 1.5;
+  animation: floatFlowers 3s ease-in-out infinite;
+}
+
+@keyframes floatFlowers {
+  50% { transform: translateY(-10px); }
+}
+
+.flower-message {
+  color: #641f32;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  font-size: 20px;
+  pointer-events: none;
+  animation: falling 5s linear infinite;
+}
+
+.petal:nth-child(1) { left: 10%; animation-delay: 0s; }
+.petal:nth-child(2) { left: 30%; animation-delay: 1s; }
+.petal:nth-child(3) { left: 60%; animation-delay: 2s; }
+.petal:nth-child(4) { left: 85%; animation-delay: 3s; }
+
+@keyframes falling {
+  to {
+    transform: translateY(420px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  .countdown { gap: 5px; }
+  .unit {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 3px;
+  }
+  .num { font-size: 23px; }
+  .unit small { font-size: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" aria-hidden="true"></div>
+
+<main class="card">
+
+<!-- PANTALLA DE INICIO -->
+<section id="intro" class="screen active">
+
+  <div class="topline">Una pequeña magia de Navidad</div>
+  <div class="decor">🎄 ✨ 🎀 ✨ 🎄</div>
+
+  <h1>Antes de comenzar…</h1>
+
+  <p class="subtitle">
+    Ponte los audífonos antes de iniciar. 🎧
+  </p>
+
+  <p class="note">
+    Busca un lugar tranquilo, ponte cómoda y prepárate
+    para esta pequeña sorpresa hecha especialmente para ti.
+  </p>
+
+  <div class="rule"></div>
+
+  <div class="count-label">
+    Falta para abrir tu sorpresa · 24 de diciembre
+  </div>
+
+  <div class="countdown">
+    <div class="unit">
+      <span class="num" id="introDays">--</span>
+      <small>días</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="introHours">--</span>
+      <small>horas</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="introMins">--</span>
+      <small>minutos</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="introSecs">--</span>
+      <small>segundos</small>
+    </div>
+  </div>
+
+  <div style="font-size:42px; margin-bottom:18px">
+    🎧 ❤️
+  </div>
+
+  <button class="button" id="startBtn">
+    Aquí está la magia, solecitoooo ✨
+  </button>
+
+  <p class="note">
+    Sube el volumen a tu gusto y disfruta el momento.
+  </p>
+</section>
+
+
+<!-- PANTALLA PRINCIPAL -->
+<section id="main" class="screen">
+
+  <div class="topline">Una pequeña magia de Navidad</div>
+  <div class="decor">🌲 ✨ 🎀 ✨ 🌲</div>
+
+  <h1>
+    Para mi<br>
+    <span class="heart">solecitoooo</span> ❤️
+  </h1>
+
+  <p class="subtitle">
+    Hay palabras que quiero que leas justo cuando
+    llegue el momento indicado…
+  </p>
+
+  <div class="rule"></div>
+
+  <div class="count-label">
+    La sorpresa se abre el 24 de diciembre de 2026
+  </div>
+
+  <div class="countdown">
+    <div class="unit">
+      <span class="num" id="days">--</span>
+      <small>días</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="hours">--</span>
+      <small>horas</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="mins">--</span>
+      <small>minutos</small>
+    </div>
+    <div class="unit">
+      <span class="num" id="secs">--</span>
+      <small>segundos</small>
+    </div>
+  </div>
+
+
+  <!-- CARTA BLOQUEADA -->
+  <section id="locked" class="locked">
+    <div class="lockicon">🔐</div>
+
+    <p class="note" id="locktext">
+      Esta cartita está guardando un poquito de amor para ti.
+      <br>
+      Vuelve el 24 de diciembre y toca el botón para abrirla. 💌
+    </p>
+
+    <button class="button" id="openBtn" disabled>
+      Esperar al 24 ❤️
+    </button>
+  </section>
+
+
+  <!-- CARTA -->
+  <article class="letter" id="letter">
+
+Mi solecitoooo ❤️
+
+Quería regalarte algo diferente, algo que pudieras guardar y leer con calma. No sé si estas palabras alcancen para explicar lo bonito que es estar conociéndote, pero sí quiero que sepas que me alegra que hayas llegado a mi vida.
+
+Me gusta tu forma de ser, tus pequeños detalles y esa manera tan tuya de hacer especiales momentos que quizá parecen sencillos. No quiero apresurar nada; quiero que lo nuestro siga creciendo a su tiempo, con sinceridad, cariño, respeto y muchas razones para sonreír.
+
+Esta Navidad, entre tantas luces y deseos, uno de los míos es que Dios te cuide, te regale paz y te acompañe en cada paso. Que nunca te falten motivos para sonreír ni personas que te recuerden lo valiosa que eres.
+
+Gracias por ser mi solecito. Ojalá esta cartita te saque una sonrisita, porque fue hecha pensando en ti. ✨
+
+Gracias por mejorar mis dias malos, eres espectacular niña bonita, recuerdo muy bien el dia en que te vi y en ese momento pense, wow que chica!
+
+me daba miedo acercarme, me daba pena, y jamas pense gustarte, y cuando lo supe, no sabes cuanto me emociones de saberlo, me encanta ahora que hablamos,tu me encantas, y quiero poder hacerte feliz mientras me lo permitas, quiero estar en buenos dias como tambien en los malos, quiero ver que cumplas tus metas, y cuando lo hagas , yo estare ahi celebrando tu victoria.
+
+Niña no se que pasara en el año 2027, solo se que quiero que estes tu, quiero estar contigo demostrandote lo sincero que puedo ser, lo amoroso y supeeer cursi jijiji, porque es lo que tu mereces niña.
+
+solecito quiero que sepas que desde que llegaste a mi vida hay pequeñas cosas que se sienten diferentes. Quizá no te imaginas lo bonito que es para mí recibir un mensaje tuyo, saber cómo estuvo tu día o simplemente tener la oportunidad de hablar contigo. Son detalles que pueden parecer pequeños, pero que para mí significan muchísimo.
+
+No sé qué nos tenga preparado el destino, ni qué tan lejos podamos llegar, pero sí sé que quiero seguir conociéndote, descubrir cada parte de ti, compartir momentos, risas, abrazos y también estar contigo en esos días en los que no todo salga bien.
+
+Quiero que nunca dudes de lo valiosa y especial que eres. Me encanta tu forma de ser, tu sonrisa y esa manera tan tuya de hacer que un día normal se convierta en uno bonito. No quiero prometerte un mundo perfecto, pero sí quiero demostrarte con mis acciones que mis intenciones contigo son sinceras.
+
+Le pido a Dios que te cuide siempre, que ilumine tus caminos y que nunca permita que pierdas esa luz tan bonita que llevas dentro. Y si la vida me da la oportunidad, quiero ser una de esas personas que te recuerden cada día lo mucho que vales.
+
+Gracias por llegar a mi vida, por permitirme conocerte y por regalarme tantas sonrisas sin siquiera darte cuenta.
+
+Ya no se que tanto dije, no se si repeti cosas jaja, pero espero poder darte a entender que eres importante en mi vida, y no quiero perderte,no sé cuántas Navidades nos permita compartir la vida, pero sería muy bonito que algún día pudiéramos recordar esta y sonreír al pensar en cómo comenzó todo. Quizá hoy estamos construyendo apenas los primeros capítulos de una historia que todavía tiene muchísimas páginas por escribir.
+
+Si algo deseo es que nunca nos falten las ganas de elegirnos, de escucharnos, de cuidarnos y de seguir creciendo juntos. Que incluso en los días difíciles podamos encontrar una razón para no soltar aquello tan bonito que estamos construyendo.
+
+Con mucho cariño,
+
+alguien que se alegra de tenerte en su vida. ❤️
+
+Mi solecito, gracias por elegirme y demostrarlo.
+
+Te quieroooo muchoooo 💕
+
+Pasala bien con tu familia y disfruta tanto como puedas mi solecito bello☀️❤️
+
+  </article>
+
+
+  <!-- PRIMERA FOTOGRAFÍA -->
+  <div class="photo-section" id="photoSection">
+
+    <div class="rule"></div>
+    <div class="decor">📸 ✨ ❤️ ✨ 📸</div>
+
+    <p class="subtitle">
+      Y porque las palabras no son suficientes...
+      quiero compartir contigo un recuerdo. ❤️
+    </p>
+
+    <button class="button photo-button" id="photoBtn">
+      La primera foto 📸
+    </button>
+
+    <div class="photo-frame" id="photoFrame">
+      <img
+        src="primer recuerdo.jpeg"
+        alt="Nuestro primer recuerdo"
+      >
+
+      <div class="photo-caption">
+        Un recuerdo que siempre llevaré conmigo. ❤️
+      </div>
+    </div>
+  </div>
+
+
+  <!-- REGALO DE FLORES -->
+  <div class="flower-section" id="flowerSection">
+
+    <div class="rule"></div>
+    <div class="decor">🌷 ✨ 💐 ✨ 🌷</div>
+
+    <p class="subtitle">
+      Solecitoooo, todavía tengo algo más para ti... 🥹
+    </p>
+
+    <button class="button" id="flowerBtn">
+      Tengo algo más para ti, solecito 🌷
+    </button>
+
+    <div class="flower-window" id="flowerWindow">
+
+      <span class="petal">🌸</span>
+      <span class="petal">🌷</span>
+      <span class="petal">🌺</span>
+      <span class="petal">🌸</span>
+
+      <div class="flower-bouquet">
+        🌷 🌸 🌹
+        <br>
+        💐
+        <br>
+        🌸 🌷 🌸
+      </div>
+
+      <h2 style="color:#641f32">
+        Para mi solecito ❤️
+      </h2>
+
+      <p class="flower-message">
+        Si pudiera regalarte algo todos los días,
+        serían flores para recordarte lo hermosa
+        que es la vida desde que llegaste a ella.
+        <br><br>
+        No necesitas una fecha especial para
+        merecer algo bonito. Mereces detalles,
+        sonrisas y mucho cariño siempre.
+        <br><br>
+        Y hoy quiero regalarte estas florecitas,
+        aunque sean virtuales, llevan un poquito
+        de todo el cariño que tengo para ti. 🌷
+      </p>
+
+      <div style="font-size:30px; margin-top:15px">
+        ❤️ ☀️ ❤️
+      </div>
+
+      <p style="color:#936071; font-style:italic">
+        Con cariño, de alguien que te quiere muchísimo.
+      </p>
+
+    </div>
+  </div>
+
+
+  <div class="rule"></div>
+
+  <div class="footer">
+    Hecha con cariño, para alguien muy especial
+    <span class="heart">♥️</span>
+  </div>
+
+</section>
+</main>
+
+
+<!-- CANCIÓN -->
+<audio id="audio" preload="auto">
+  <source src="contigo 2027.MP3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// FECHA OBJETIVO: 24 DE DICIEMBRE DE 2026
+const target = new Date(2026, 11, 16, 0, 0, 0);
+
+
+// ELEMENTOS DE LA CUENTA REGRESIVA
+const introIds = {
+  days: document.getElementById("introDays"),
+  hours: document.getElementById("introHours"),
+  mins: document.getElementById("introMins"),
+  secs: document.getElementById("introSecs")
+};
+
+const mainIds = {
+  days: document.getElementById("days"),
+  hours: document.getElementById("hours"),
+  mins: document.getElementById("mins"),
+  secs: document.getElementById("secs")
+};
+
+
+// ELEMENTOS DE LA PÁGINA
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+
+const startBtn = document.getElementById("startBtn");
+const openBtn = document.getElementById("openBtn");
+
+const locked = document.getElementById("locked");
+const locktext = document.getElementById("locktext");
+
+const letter = document.getElementById("letter");
+const audio = document.getElementById("audio");
+
+
+// ELEMENTOS DE LA FOTOGRAFÍA
+const photoSection = document.getElementById("photoSection");
+const photoBtn = document.getElementById("photoBtn");
+const photoFrame = document.getElementById("photoFrame");
+
+
+// ELEMENTOS DE LAS FLORES
+const flowerSection = document.getElementById("flowerSection");
+const flowerBtn = document.getElementById("flowerBtn");
+const flowerWindow = document.getElementById("flowerWindow");
+
+
+// CUENTA REGRESIVA
+function formatCountdown(diff, elements) {
+
+  if (diff <= 0) {
+    Object.values(elements).forEach(el => {
+      el.textContent = "0";
+    });
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  diff %= 86400000;
+
+  const hours = Math.floor(diff / 3600000);
+  diff %= 3600000;
+
+  const mins = Math.floor(diff / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+
+  elements.days.textContent = days;
+  elements.hours.textContent = String(hours).padStart(2, "0");
+  elements.mins.textContent = String(mins).padStart(2, "0");
+  elements.secs.textContent = String(secs).padStart(2, "0");
+}
+
+
+// ACTUALIZAR CUENTA REGRESIVA
+function updateCountdown() {
+
+  const diff = target - new Date();
+
+  formatCountdown(diff, introIds);
+  formatCountdown(diff, mainIds);
+
+  if (diff <= 0) {
+    openBtn.disabled = false;
+    openBtn.textContent = "Abrir mi cartita 💌";
+
+    locktext.textContent =
+      "Llegó el momento de descubrir tu sorpresa. ✨";
+
+  } else {
+    openBtn.disabled = true;
+    openBtn.textContent = "Esperar al 24 ❤️";
+  }
+}
+
+
+// BOTÓN DE INICIO
+startBtn.addEventListener("click", () => {
+
+  intro.classList.remove("active");
+  main.classList.add("active");
+
+  updateCountdown();
+});
+
+
+// BOTÓN PARA ABRIR LA CARTA
+openBtn.addEventListener("click", () => {
+
+  if (new Date() < target) return;
+
+  audio.play().catch(error => {
+    console.log("Error al reproducir:", error);
+    alert("No se pudo reproducir la canción. Revisa el archivo de audio.");
+  });
+
+  locked.style.display = "none";
+  letter.classList.add("open");
+
+  // MOSTRAR LA FOTO Y EL REGALO DE FLORES
+  photoSection.classList.add("show");
+  flowerSection.classList.add("show");
+});
+
+
+// BOTÓN PARA REVELAR LA PRIMERA FOTO
+photoBtn.addEventListener("click", () => {
+
+  photoFrame.classList.remove("reveal");
+
+  // REINICIAR LA ANIMACIÓN
+  void photoFrame.offsetWidth;
+
+  // MOSTRAR LA FOTOGRAFÍA
+  photoFrame.classList.add("reveal");
+
+  photoBtn.textContent = "Nuestro primer recuerdo ❤️";
+});
+
+
+// BOTÓN PARA ABRIR EL REGALO DE FLORES
+flowerBtn.addEventListener("click", () => {
+
+  flowerWindow.classList.add("open");
+
+  flowerBtn.textContent = "Estas flores son para ti ❤️";
+  flowerBtn.disabled = true;
+});
+
+
+// INICIAR Y ACTUALIZAR EL RELOJ
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
